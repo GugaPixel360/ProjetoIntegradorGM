@@ -1,6 +1,7 @@
 
 using PiEf.Data;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace PiEf.Models;
 
@@ -92,27 +93,42 @@ public class Adotante
         );
     }
 
-     public static async Task<bool> ValidarEmail(string email)
+     
+    public static Task<bool> ValidarEmail(string email)
     {
-        string Email = email.Replace(" ", "");
         if (string.IsNullOrWhiteSpace(email))
-        {
-            return false;
-        }
-        string[] arroba =
-        {
-            "@gmail.com",
-            "@hotmail.com",
-            "@outlook.com",
-            "@yahoo.com"
-        };
- 
-        if (!arroba.Any(a => Email.Contains(a)))
-        {
-            return false;
-        }
-        return true;
+            return Task.FromResult(false);
+
+        email = email.Trim();
+
+        // Não permite espaços no meio do e-mail.
+        if (email.Any(char.IsWhiteSpace))
+            return Task.FromResult(false);
+
+        int arroba = email.IndexOf('@');
+
+        // Precisa ter texto antes do @ e apenas um @.
+        if (arroba <= 0 || arroba != email.LastIndexOf('@'))
+            return Task.FromResult(false);
+
+        string usuario = email[..arroba];
+
+        // Não permite pontos consecutivos no usuário.
+        if (usuario.Contains("..") || usuario.Length > 64)
+            return Task.FromResult(false);
+
+        string padrao = 
+            @"^[A-Za-z0-9](?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@(gmail\.com|hotmail\.com|outlook\.com|yahoo\.com)$";
+
+        bool valido = Regex.IsMatch(
+            email,
+            padrao,
+            RegexOptions.IgnoreCase
+        );
+
+        return Task.FromResult(valido);
     }
+
 
      public static async Task<bool> ValidarSenha(string senha)
     {

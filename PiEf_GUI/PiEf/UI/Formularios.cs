@@ -21,7 +21,7 @@ public static class Formularios
         erro = Validacao.Idade(idade.Texto, idadeMinima, out int valorIdade);
         if (erro != null) { idade.MostrarErro(erro); valido = false; }
 
-        string emailLimpo = email.Texto.Replace(" ", "");
+       string emailLimpo = email.Texto.Trim();
         erro = await Validacao.EmailAsync(emailLimpo);
         if (erro != null) { email.MostrarErro(erro); valido = false; }
 
