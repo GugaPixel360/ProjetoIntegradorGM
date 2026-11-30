@@ -48,7 +48,7 @@ public static class Validacao
 
         return await Adotante.ValidarEmail(email)
             ? null
-            : "E-mail inválido. Use gmail, hotmail, outlook ou yahoo.";
+            : "E-mail inválido. Use um formato válido";
     }
 
     public static async Task<string?> SenhaAsync(string senha)
