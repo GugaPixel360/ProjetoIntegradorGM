@@ -27,7 +27,7 @@ public static class Validacao
         if (limpo.Length == 0)
             return "Informe a idade.";
 
-        if (!int.TryParse(limpo, out idade) || idade < minimo || idade <= maximo)
+        if (!int.TryParse(limpo, out idade) || idade < minimo || idade > maximo)
         {
             if (idade > maximo)
             {
