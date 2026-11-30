@@ -19,7 +19,7 @@ public static class Validacao
     public static string? Obrigatorio(string? valor, string nomeCampo)
         => string.IsNullOrWhiteSpace(valor) ? $"Informe {nomeCampo}." : null;
 
-    public static string? Idade(string? valor, int minimo, out int idade)
+    public static string? Idade(string? valor, int minimo, out int idade, int maximo = 117) 
     {
         idade = 0;
         string limpo = (valor ?? string.Empty).Replace(" ", "");
@@ -27,8 +27,12 @@ public static class Validacao
         if (limpo.Length == 0)
             return "Informe a idade.";
 
-        if (!int.TryParse(limpo, out idade) || idade < minimo)
+        if (!int.TryParse(limpo, out idade) || idade < minimo || idade <= maximo)
         {
+            if (idade > maximo)
+            {
+            return "Você é a nova pessoa mais velha do mundo? Digite uma idade válida.";
+            }
             return minimo > 0
                 ? $"Idade inválida. É necessário ter {minimo} anos ou mais."
                 : "Idade inválida. Use um número inteiro igual ou maior que zero.";
